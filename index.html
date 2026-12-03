@@ -1,88 +1,74 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="bn">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>GURIKA - গুড়িকা</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#176b38"><link rel="manifest" href="manifest.json">
+<title>GURIKA — গুড়িকা</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f5fff5;color:#183b25}
-header{background:#176b38;color:white;padding:22px;text-align:center}
-header h1{margin:0;font-size:32px}
-header p{margin-bottom:0}
-h2{text-align:center;color:#176b38}
-.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;padding:18px;max-width:1000px;margin:auto}
-.product{background:white;border-radius:14px;padding:20px;text-align:center;box-shadow:0 2px 10px #0001}
-.product img{width:100%;height:160px;object-fit:cover;border-radius:10px}
-button{background:#168342;color:white;border:0;padding:12px 18px;border-radius:8px;font-size:16px;margin:6px;cursor:pointer}
-input{padding:12px;width:90%;margin:7px;border:1px solid #ccc;border-radius:7px}
-#cart{max-width:600px;margin:20px auto;background:white;padding:20px;border-radius:12px}
-footer{text-align:center;background:#176b38;color:white;padding:18px}
-</style>
-</head>
+:root{--g:#176b38;--bg:#f2fff5;--ink:#17452b}*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,"Noto Sans Bengali",sans-serif}
+header{background:var(--g);color:white;text-align:center;padding:20px 12px}header h1{margin:0;font-size:29px}header p{margin:6px 0 0}
+main{max-width:1000px;margin:auto;padding:16px}.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 0}
+button{border:0;border-radius:9px;padding:11px 14px;background:var(--g);color:white;font-weight:bold;cursor:pointer}
+button.light{background:#e1f2e6;color:var(--g)}button.red{background:#b42318}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px}
+.card{background:white;border-radius:13px;overflow:hidden;box-shadow:0 2px 9px #1232}
+.card img{width:100%;height:170px;object-fit:cover;background:#e5eee7}.body{padding:12px}.body h3{margin:0 0 7px}.price{font-weight:bold;color:var(--g);font-size:19px}.desc{font-size:14px;min-height:30px}.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
+.panel{background:white;border-radius:13px;padding:16px;margin:15px 0;box-shadow:0 2px 9px #1232}
+input,textarea{width:100%;padding:11px;border:1px solid #c8d9cc;border-radius:8px;margin:6px 0 12px;font:inherit}
+label{font-weight:bold;font-size:14px}.hidden{display:none!important}.muted{font-size:13px;color:#63796a}.notice{background:#fff7df;padding:12px;border-radius:9px;margin:12px 0;font-size:14px}
+#msg{margin:12px 0;color:var(--g);font-weight:bold}
+@media(max-width:520px){.top button{flex:1}}
+</style></head>
 <body>
-<header>
-<h1>🌿 GURIKA</h1>
-<p>গ্রামবাংলার খাঁটি স্বাদ পৌঁছে যাবে আপনার ঘরে।</p>
-</header>
-
-<h2>আমাদের পণ্য</h2>
-<div class="products">
-<div class="product">
-<h3>খেজুরের পাটালি গুড়</h3>
-<p>খাঁটি ও সুস্বাদু</p>
-<input id="p1" type="number" min="1" value="1">
-<button onclick="add('খেজুরের পাটালি গুড়',document.getElementById('p1').value)">কার্টে যোগ করুন</button>
+<header><h1>GURIKA · গুড়িকা</h1><p>গ্রামবাংলার খাঁটি স্বাদের ঠিকানা</p></header>
+<main>
+<div class="top"><div><b>আমাদের পণ্য</b><div class="muted">পছন্দের পণ্য বেছে WhatsApp-এ অর্ডার করুন</div></div><button class="light" id="adminBtn">অ্যাডমিন প্যানেল</button></div>
+<div id="msg" role="status"></div>
+<div id="admin" class="panel hidden">
+ <div id="login">
+  <h2>অ্যাডমিন লগইন</h2><label>পিন নম্বর</label><input id="pin" type="password" inputmode="numeric" placeholder="ডিফল্ট PIN: 1234">
+  <button id="loginBtn">লগইন</button>
+  <p class="muted">প্রথম লগইনের পর PIN পরিবর্তন করে নিন।</p>
+ </div>
+ <div id="manage" class="hidden">
+  <h2 id="formHeading">নতুন পণ্য যোগ করুন</h2>
+  <form id="form">
+   <input id="pid" type="hidden">
+   <label>পণ্যের নাম</label><input id="pname" required placeholder="যেমন: খেজুরের পাটালি গুড়">
+   <label>দাম (টাকা)</label><input id="price" type="number" min="0" required placeholder="যেমন: 450">
+   <label>বিবরণ</label><textarea id="desc" rows="2" placeholder="পণ্যের বিবরণ"></textarea>
+   <label>ছবি — মোবাইল গ্যালারি থেকে</label><input id="photo" type="file" accept="image/*">
+   <div class="actions"><button type="submit">পণ্য সংরক্ষণ</button><button type="button" class="light" id="cancel">বাতিল</button></div>
+  </form>
+  <hr>
+  <h3>অ্যাডমিন সেটিংস</h3><label>নতুন PIN (কমপক্ষে ৪ সংখ্যা)</label><input id="newPin" type="password" inputmode="numeric" placeholder="নতুন PIN">
+  <button id="changePin" class="light">PIN পরিবর্তন</button> <button id="logout" class="red">লগআউট</button>
+ </div>
 </div>
-<div class="product">
-<h3>ঝোলা গুড়</h3>
-<p>গ্রামবাংলার ঐতিহ্য</p>
-<input id="p2" type="number" min="1" value="1">
-<button onclick="add('ঝোলা গুড়',document.getElementById('p2').value)">কার্টে যোগ করুন</button>
-</div>
-<div class="product">
-<h3>দেশি খেজুর</h3>
-<p>বাছাইকৃত পণ্য</p>
-<input id="p3" type="number" min="1" value="1">
-<button onclick="add('দেশি খেজুর',document.getElementById('p3').value)">কার্টে যোগ করুন</button>
-</div>
-</div>
-
-<div id="cart">
-<h2>🛒 আপনার কার্ট</h2>
-<div id="items">এখনো কোনো পণ্য যোগ করা হয়নি।</div>
-<h3 id="total"></h3>
-<input id="name" placeholder="আপনার নাম">
-<input id="phone" placeholder="মোবাইল নম্বর">
-<input id="address" placeholder="সম্পূর্ণ ঠিকানা">
-<button onclick="order()">WhatsApp-এ অর্ডার করুন</button>
-</div>
-
+<div id="products" class="grid"></div>
+<div class="notice"><b>গুরুত্বপূর্ণ:</b> এই সংস্করণে পণ্য ও ছবি এই ডিভাইসের ব্রাউজারে সংরক্ষিত থাকবে। অন্য মোবাইল বা কম্পিউটারে নিজে থেকে দেখা যাবে না। সব ডিভাইসে একসঙ্গে পণ্য দেখাতে পরে অনলাইন ডেটাবেস যুক্ত করতে হবে।</div>
+</main>
 <script>
-let cart=[];
-function add(name,qty){
-qty=Math.max(1,parseInt(qty)||1);
-let item=cart.find(x=>x.name===name);
-if(item)item.qty+=qty;
-else cart.push({name,qty});
-show();
-}
-function show(){
-document.getElementById('items').innerHTML=cart.length?
-cart.map(x=>`<p>${x.name} — ${x.qty} টি</p>`).join(''):
-'এখনো কোনো পণ্য যোগ করা হয়নি।';
-}
-function order(){
-if(!cart.length){alert('আগে পণ্য কার্টে যোগ করুন');return;}
-let msg='GURIKA অর্ডার%0A';
-msg+='নাম: '+encodeURIComponent(document.getElementById('name').value)+'%0A';
-msg+='মোবাইল: '+encodeURIComponent(document.getElementById('phone').value)+'%0A';
-msg+='ঠিকানা: '+encodeURIComponent(document.getElementById('address').value)+'%0A';
-cart.forEach(x=>msg+=encodeURIComponent(x.name+' - '+x.qty+' টি')+'%0A');
-window.open('https://wa.me/8801964786502?text='+msg,'_blank');
-}
-</script>
-<footer>© 2026 GURIKA | সকল স্বত্ব সংরক্ষিত</footer>
-</body>
-</html>
+const WA="8801964786502", DB_NAME="GURIKA_LOCAL", STORE="products";
+let db,items=[],admin=false;
+const $=id=>document.getElementById(id);
+function say(t){$("msg").textContent=t}
+function openDB(){return new Promise((resolve,reject)=>{let r=indexedDB.open(DB_NAME,1);r.onupgradeneeded=()=>{if(!r.result.objectStoreNames.contains(STORE))r.result.createObjectStore(STORE,{keyPath:"id"})};r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)})}
+function req(mode,fn){return new Promise((resolve,reject)=>{let tx=db.transaction(STORE,mode),store=tx.objectStore(STORE),r=fn(store);r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)})}
+async function load(){items=await req("readonly",s=>s.getAll());render()}
+function render(){let root=$("products");root.innerHTML="";if(!items.length){root.innerHTML='<div class="panel">এখনো কোনো পণ্য যোগ করা হয়নি। অ্যাডমিন প্যানেল থেকে পণ্য যোগ করুন।</div>';return}
+items.sort((a,b)=>b.created-a.created).forEach(p=>{let c=document.createElement("article");c.className="card";let im=document.createElement("img");im.src=p.image||"https://placehold.co/600x400?text=GURIKA";im.alt=p.name;let b=document.createElement("div");b.className="body";let h=document.createElement("h3");h.textContent=p.name;let d=document.createElement("div");d.className="desc";d.textContent=p.desc||"";let pr=document.createElement("div");pr.className="price";pr.textContent="৳"+Number(p.price).toLocaleString("bn-BD");let a=document.createElement("div");a.className="actions";let order=document.createElement("button");order.textContent="WhatsApp-এ অর্ডার";order.onclick=()=>{let m=`আমি ${p.name} অর্ডার করতে চাই। দাম: ৳${p.price}`;window.open("https://wa.me/"+WA+"?text="+encodeURIComponent(m),"_blank")};a.append(order);if(admin){let e=document.createElement("button");e.className="light";e.textContent="এডিট";e.onclick=()=>edit(p);let x=document.createElement("button");x.className="red";x.textContent="ডিলিট";x.onclick=()=>del(p);a.append(e,x)}b.append(h,d,pr,a);c.append(im,b);root.append(c)})}
+$("adminBtn").onclick=()=>$("admin").classList.toggle("hidden");
+$("loginBtn").onclick=()=>{let saved=localStorage.getItem("gurika_pin")||"1234";if($("pin").value!==saved)return say("PIN সঠিক নয়।");admin=true;$("login").classList.add("hidden");$("manage").classList.remove("hidden");render();say("অ্যাডমিন লগইন সফল।")};
+$("logout").onclick=()=>{admin=false;$("login").classList.remove("hidden");$("manage").classList.add("hidden");$("pin").value="";reset();render();say("লগআউট হয়েছে।")};
+$("changePin").onclick=()=>{let p=$("newPin").value;if(!/^\d{4,}$/.test(p))return say("কমপক্ষে ৪ সংখ্যার PIN দিন।");localStorage.setItem("gurika_pin",p);$("newPin").value="";say("নতুন PIN সংরক্ষণ হয়েছে।")};
+function reset(){$("form").reset();$("pid").value="";$("formHeading").textContent="নতুন পণ্য যোগ করুন"}
+function edit(p){$("pid").value=p.id;$("pname").value=p.name;$("price").value=p.price;$("desc").value=p.desc||"";$("formHeading").textContent="পণ্য পরিবর্তন করুন";window.scrollTo({top:0,behavior:"smooth"})}
+$("cancel").onclick=reset;
+$("form").onsubmit=async e=>{e.preventDefault();if(!admin)return;let id=$("pid").value||crypto.randomUUID(),old=items.find(x=>x.id===id),image=old?.image||"";let f=$("photo").files[0];if(f){if(f.size>3*1024*1024)return say("ছবির আকার ৩ MB-এর কম রাখুন।");image=await new Promise((res,rej)=>{let r=new FileReader();r.onload=()=>res(r.result);r.onerror=rej;r.readAsDataURL(f)})}
+let p={id,name:$("pname").value.trim(),price:Number($("price").value),desc:$("desc").value.trim(),image,created:old?.created||Date.now()};await req("readwrite",s=>s.put(p));say("পণ্য সংরক্ষণ হয়েছে।");reset();await load()};
+async function del(p){if(!confirm("“"+p.name+"” মুছে ফেলবেন?"))return;await req("readwrite",s=>s.delete(p.id));say("পণ্য মুছে ফেলা হয়েছে।");await load()}
+(async()=>{try{db=await openDB();await load()}catch(e){say("এই ব্রাউজারে স্থানীয় সংরক্ষণ চালু করা যায়নি।")}})();
+if("serviceWorker"in navigator)addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+</script></body></html>
