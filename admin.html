@@ -117,15 +117,44 @@ function clearForm(){
 }
 
 async function saveProduct(){
- if(!currentUser)return;
+  const msg = document.getElementById('productMsg');
 
- const id=productId.value;
- const product={
-  name:name.value.trim(),
-  description:description.value.trim(),
-  price:Number(price.value),
-  image_url:image.value.trim()
- };
+  try {
+    const productName = document.getElementById('name').value.trim();
+    const descriptionValue = document.getElementById('description').value.trim();
+    const productPrice = Number(document.getElementById('price').value);
+    const imageUrl = document.getElementById('image').value.trim();
+    const id = document.getElementById('productId').value;
+
+    if (!productName || !productPrice || productPrice <= 0) {
+      alert('পণ্যের নাম ও সঠিক দাম লিখুন');
+      return;
+    }
+
+    const product = {
+      name: productName,
+      description: descriptionValue,
+      price: productPrice,
+      image_url: imageUrl
+    };
+
+    const result = id
+      ? await db.from('products').update(product).eq('id', id)
+      : await db.from('products').insert(product);
+
+    if (result.error) {
+      alert('সংরক্ষণ ব্যর্থ: ' + result.error.message);
+      return;
+    }
+
+    alert('পণ্য সফলভাবে সংরক্ষণ হয়েছে!');
+    clearForm();
+    await loadProducts();
+
+  } catch (error) {
+    alert('সমস্যা: ' + error.message);
+  }
+}
 
  if(!product.name || !product.price){
   alert('পণ্যের নাম ও দাম লিখুন');
