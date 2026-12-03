@@ -53,7 +53,7 @@ const table='Gurika - গুড়িকা';
 async function checkLogin(){
  const {data,error}=await db.auth.getSession();
  if(error || !data.session){
-  location.href='admin.html';
+  location.href='index.html';
   return false;
  }
  return true;
@@ -124,7 +124,7 @@ window.deleteProduct=async(id)=>{
 
 window.logout=async()=>{
  await db.auth.signOut();
- location.href='admin.html';
+ location.href='index.html';
 };
 
 loadProducts();
