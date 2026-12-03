@@ -7,55 +7,82 @@
 <title>GURIKA - গুড়িকা</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f5fff5;color:#174b28}
-header{background:#176b36;color:white;text-align:center;padding:25px 12px}
-header h1{font-size:34px;margin:0}
-header p{margin:8px 0 0}
-.hero{text-align:center;padding:28px 12px}
-.hero h2{color:#176b36}
-.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;padding:15px}
+body{margin:0;font-family:Arial,sans-serif;background:#f5fff5;color:#183b25}
+header{background:#176b38;color:white;padding:22px;text-align:center}
+header h1{margin:0;font-size:32px}
+header p{margin-bottom:0}
+h2{text-align:center;color:#176b38}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;padding:18px;max-width:1000px;margin:auto}
 .product{background:white;border-radius:14px;padding:20px;text-align:center;box-shadow:0 2px 10px #0001}
-.product h3{color:#176b36}
-.price{font-size:20px;font-weight:bold;color:#b66a16}
-button{background:#168044;color:white;border:0;padding:13px 20px;border-radius:8px;font-size:16px;cursor:pointer}
-footer{text-align:center;background:#176b36;color:white;padding:20px;margin-top:25px}
+.product img{width:100%;height:160px;object-fit:cover;border-radius:10px}
+button{background:#168342;color:white;border:0;padding:12px 18px;border-radius:8px;font-size:16px;margin:6px;cursor:pointer}
+input{padding:12px;width:90%;margin:7px;border:1px solid #ccc;border-radius:7px}
+#cart{max-width:600px;margin:20px auto;background:white;padding:20px;border-radius:12px}
+footer{text-align:center;background:#176b38;color:white;padding:18px}
 </style>
 </head>
 <body>
 <header>
-<h1>GURIKA - গুড়িকা</h1>
-<p>খাঁটি খেজুরের গুড় ও দেশি পণ্যের অনলাইন বাজার</p>
-</header>
-<section class="hero">
-<h2>স্বাগতম GURIKA-তে</h2>
+<h1>🌿 GURIKA</h1>
 <p>গ্রামবাংলার খাঁটি স্বাদ পৌঁছে যাবে আপনার ঘরে।</p>
-</section>
-<section class="products">
+</header>
+
+<h2>আমাদের পণ্য</h2>
+<div class="products">
 <div class="product">
 <h3>খেজুরের পাটালি গুড়</h3>
 <p>খাঁটি ও সুস্বাদু</p>
-<p class="price">দাম জানতে যোগাযোগ করুন</p>
-<button onclick="order('খেজুরের পাটালি গুড়')">WhatsApp-এ অর্ডার করুন</button>
+<input id="p1" type="number" min="1" value="1">
+<button onclick="add('খেজুরের পাটালি গুড়',document.getElementById('p1').value)">কার্টে যোগ করুন</button>
 </div>
 <div class="product">
 <h3>ঝোলা গুড়</h3>
 <p>গ্রামবাংলার ঐতিহ্য</p>
-<p class="price">দাম জানতে যোগাযোগ করুন</p>
-<button onclick="order('ঝোলা গুড়')">WhatsApp-এ অর্ডার করুন</button>
+<input id="p2" type="number" min="1" value="1">
+<button onclick="add('ঝোলা গুড়',document.getElementById('p2').value)">কার্টে যোগ করুন</button>
 </div>
 <div class="product">
 <h3>দেশি খেজুর</h3>
 <p>বাছাইকৃত পণ্য</p>
-<p class="price">দাম জানতে যোগাযোগ করুন</p>
-<button onclick="order('দেশি খেজুর')">WhatsApp-এ অর্ডার করুন</button>
+<input id="p3" type="number" min="1" value="1">
+<button onclick="add('দেশি খেজুর',document.getElementById('p3').value)">কার্টে যোগ করুন</button>
 </div>
-</section>
-<footer>© 2026 GURIKA | সকল স্বত্ব সংরক্ষিত</footer>
+</div>
+
+<div id="cart">
+<h2>🛒 আপনার কার্ট</h2>
+<div id="items">এখনো কোনো পণ্য যোগ করা হয়নি।</div>
+<h3 id="total"></h3>
+<input id="name" placeholder="আপনার নাম">
+<input id="phone" placeholder="মোবাইল নম্বর">
+<input id="address" placeholder="সম্পূর্ণ ঠিকানা">
+<button onclick="order()">WhatsApp-এ অর্ডার করুন</button>
+</div>
+
 <script>
-function order(product){
-let message="আসসালামু আলাইকুম, আমি "+product+" অর্ডার করতে চাই।";
-window.open("https://wa.me/8801964786502?text="+encodeURIComponent(message),"_blank");
+let cart=[];
+function add(name,qty){
+qty=Math.max(1,parseInt(qty)||1);
+let item=cart.find(x=>x.name===name);
+if(item)item.qty+=qty;
+else cart.push({name,qty});
+show();
+}
+function show(){
+document.getElementById('items').innerHTML=cart.length?
+cart.map(x=>`<p>${x.name} — ${x.qty} টি</p>`).join(''):
+'এখনো কোনো পণ্য যোগ করা হয়নি।';
+}
+function order(){
+if(!cart.length){alert('আগে পণ্য কার্টে যোগ করুন');return;}
+let msg='GURIKA অর্ডার%0A';
+msg+='নাম: '+encodeURIComponent(document.getElementById('name').value)+'%0A';
+msg+='মোবাইল: '+encodeURIComponent(document.getElementById('phone').value)+'%0A';
+msg+='ঠিকানা: '+encodeURIComponent(document.getElementById('address').value)+'%0A';
+cart.forEach(x=>msg+=encodeURIComponent(x.name+' - '+x.qty+' টি')+'%0A');
+window.open('https://wa.me/8801964786502?text='+msg,'_blank');
 }
 </script>
+<footer>© 2026 GURIKA | সকল স্বত্ব সংরক্ষিত</footer>
 </body>
 </html>
