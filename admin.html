@@ -1,0 +1,81 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GURIKA Admin</title>
+<style>
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:#f2fff5;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  min-height:100vh;
+  color:#176b38;
+}
+.login{
+  background:white;
+  padding:30px;
+  border-radius:15px;
+  width:85%;
+  max-width:350px;
+  box-shadow:0 3px 15px #0002;
+  text-align:center;
+}
+input{
+  width:90%;
+  padding:13px;
+  margin:10px 0;
+  border:1px solid #ccc;
+  border-radius:7px;
+}
+button{
+  width:100%;
+  padding:13px;
+  background:#176b38;
+  color:white;
+  border:0;
+  border-radius:7px;
+  font-size:16px;
+}
+#message{color:red}
+</style>
+</head>
+<body>
+<div class="login">
+<h1>🌿 GURIKA</h1>
+<h3>অ্যাডমিন লগইন</h3>
+<form id="loginForm">
+<input id="email" type="email" placeholder="ইমেইল" required>
+<input id="password" type="password" placeholder="পাসওয়ার্ড" required>
+<button type="submit">লগইন করুন</button>
+</form>
+<p id="message"></p>
+</div>
+<script type="module">
+import { createClient } from
+'https://esm.sh/@supabase/supabase-js@2';
+
+const supabase = createClient(
+'https://fiiwfbhyqdnjtktthsad.supabase.co',
+'YOUR_SUPABASE_PUBLISHABLE_KEY'
+);
+
+document.getElementById('loginForm').addEventListener('submit',async(e)=>{
+ e.preventDefault();
+ const {data,error}=await supabase.auth.signInWithPassword({
+  email:document.getElementById('email').value,
+  password:document.getElementById('password').value
+ });
+ document.getElementById('message').textContent =
+ error ? error.message : 'লগইন সফল হয়েছে';
+ if(data.session){
+   window.location.href='dashboard.html';
+ }
+});
+</script>
+</body>
+</html>
