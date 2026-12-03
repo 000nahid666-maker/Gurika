@@ -1,35 +1,61 @@
+
 <!DOCTYPE html>
 <html lang="bn">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>গুড়িকা | GURIKA</title>
+<title>GURIKA - গুড়িকা</title>
 <style>
-body{margin:0;font-family:Arial;background:#f4f8f3;color:#183d25}
-header{background:#176b38;color:white;padding:25px;text-align:center}
-header h1{margin:0;font-size:32px}
-nav{padding:15px;text-align:center;background:white}
-nav a{margin:10px;color:#176b38;text-decoration:none}
-.hero{text-align:center;padding:40px 15px;background:#e1f2e4}
-.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:15px;padding:15px}
-.card{background:white;padding:15px;border-radius:12px;text-align:center;box-shadow:0 2px 8px #ddd}
-.card img{width:100%;height:120px;object-fit:cover;border-radius:8px}
-button{background:#176b38;color:white;border:0;padding:10px 18px;border-radius:7px}
-footer{text-align:center;padding:20px;background:#176b38;color:white}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f5fff5;color:#174b28}
+header{background:#176b36;color:white;text-align:center;padding:25px 12px}
+header h1{font-size:34px;margin:0}
+header p{margin:8px 0 0}
+.hero{text-align:center;padding:28px 12px}
+.hero h2{color:#176b36}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;padding:15px}
+.product{background:white;border-radius:14px;padding:20px;text-align:center;box-shadow:0 2px 10px #0001}
+.product h3{color:#176b36}
+.price{font-size:20px;font-weight:bold;color:#b66a16}
+button{background:#168044;color:white;border:0;padding:13px 20px;border-radius:8px;font-size:16px;cursor:pointer}
+footer{text-align:center;background:#176b36;color:white;padding:20px;margin-top:25px}
 </style>
 </head>
 <body>
-<header><h1>গুড়িকা</h1><p>খাঁটি স্বাদের বিশ্বস্ত ঠিকানা</p></header>
-<nav>দেশি পণ্য | খেজুরের গুড় | খেজুর</nav>
+<header>
+<h1>GURIKA - গুড়িকা</h1>
+<p>খাঁটি খেজুরের গুড় ও দেশি পণ্যের অনলাইন বাজার</p>
+</header>
 <section class="hero">
 <h2>স্বাগতম GURIKA-তে</h2>
-<p>খাঁটি খেজুরের গুড় ও দেশি পণ্যের অনলাইন বাজার</p>
+<p>গ্রামবাংলার খাঁটি স্বাদ পৌঁছে যাবে আপনার ঘরে।</p>
 </section>
 <section class="products">
-<div class="card"><h3>খেজুরের পাটালি গুড়</h3><p>খাঁটি ও সুস্বাদু</p><button>অর্ডার করুন</button></div>
-<div class="card"><h3>ঝোলা গুড়</h3><p>গ্রামবাংলার ঐতিহ্য</p><button>অর্ডার করুন</button></div>
-<div class="card"><h3>দেশি খেজুর</h3><p>বাছাইকৃত পণ্য</p><button>অর্ডার করুন</button></div>
+<div class="product">
+<h3>খেজুরের পাটালি গুড়</h3>
+<p>খাঁটি ও সুস্বাদু</p>
+<p class="price">দাম জানতে যোগাযোগ করুন</p>
+<button onclick="order('খেজুরের পাটালি গুড়')">WhatsApp-এ অর্ডার করুন</button>
+</div>
+<div class="product">
+<h3>ঝোলা গুড়</h3>
+<p>গ্রামবাংলার ঐতিহ্য</p>
+<p class="price">দাম জানতে যোগাযোগ করুন</p>
+<button onclick="order('ঝোলা গুড়')">WhatsApp-এ অর্ডার করুন</button>
+</div>
+<div class="product">
+<h3>দেশি খেজুর</h3>
+<p>বাছাইকৃত পণ্য</p>
+<p class="price">দাম জানতে যোগাযোগ করুন</p>
+<button onclick="order('দেশি খেজুর')">WhatsApp-এ অর্ডার করুন</button>
+</div>
 </section>
-<footer>© 2026 GURIKA</footer>
+<footer>© 2026 GURIKA | সকল স্বত্ব সংরক্ষিত</footer>
+<script>
+function order(product){
+let message="আসসালামু আলাইকুম, আমি "+product+" অর্ডার করতে চাই।";
+window.open("https://wa.me/8801964786502?text="+encodeURIComponent(message),"_blank");
+}
+</script>
 </body>
 </html>
