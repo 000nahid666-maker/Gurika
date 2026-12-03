@@ -12,7 +12,7 @@ body{margin:0;background:#f2fff5;font-family:Arial;color:#176b38}
 header{background:#176b38;color:white;padding:18px;text-align:center}
 main{max-width:750px;margin:20px auto;padding:15px}
 .card{background:white;padding:18px;margin:15px 0;border-radius:12px;box-shadow:0 2px 8px #ddd}
-input,textarea,button,select{width:100%;padding:12px;margin:7px 0;border:1px solid #ccc;border-radius:7px;font-size:16px}
+input,textarea,button{width:100%;padding:12px;margin:7px 0;border:1px solid #ccc;border-radius:7px;font-size:16px}
 button{background:#176b38;color:white;border:0;cursor:pointer}
 .delete{background:#bd2929}
 .edit{background:#2879b9}
@@ -27,17 +27,15 @@ img{max-width:90px;max-height:90px;object-fit:cover}
 <p>আপনার অনলাইন দোকান পরিচালনা করুন</p>
 </header>
 <main>
-
 <div class="card" id="loginBox">
 <h3>অ্যাডমিন লগইন</h3>
 <input id="email" type="email" placeholder="ইমেইল">
 <input id="password" type="password" placeholder="পাসওয়ার্ড">
-<button onclick="login()">লগইন</button>
+<button id="loginBtn" onclick="login()">লগইন</button>
 <p id="loginMsg"></p>
 </div>
 
 <div id="dashboard" class="hidden">
-
 <div class="card">
 <h3>📊 ড্যাশবোর্ড</h3>
 <p>মোট পণ্য: <b id="count">0</b></p>
@@ -66,39 +64,42 @@ img{max-width:90px;max-height:90px;object-fit:cover}
 <button onclick="loadOrders()">অর্ডার রিফ্রেশ করুন</button>
 <div id="orders">অর্ডার লোড হচ্ছে...</div>
 </div>
-
 </div>
 </main>
 
 <script>
-const SUPABASE_URL =
-'https://fiiwfbhyqdnjtktthsad.supabase.co';
+const SUPABASE_URL='https://fiiwfbhyqdnjtktthsad.supabase.co';
+const SUPABASE_KEY='sb_publishable_O7ojmUQewebJZs0hy5Acbw_TDcIn86r';
 
-const SUPABASE_KEY =
-'sb_publishable_O7ojmUQewebJZs0hy5Acbw_TDcIn86r';
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+let currentUser=null;
 
-const db = window.supabase.createClient(
-SUPABASE_URL, SUPABASE_KEY
-);
-
-let currentUser = null;
+const el=id=>document.getElementById(id);
 
 async function login(){
- const {data,error}=await db.auth.signInWithPassword({
-  email:document.getElementById('email').value.trim(),
-  password:document.getElementById('password').value
- });
- if(error){
-  document.getElementById('loginMsg').innerText=error.message;
-  return;
+ const btn=el('loginBtn');
+ const msg=el('loginMsg');
+ btn.disabled=true;
+ msg.textContent='লগইন হচ্ছে...';
+
+ try{
+  const {data,error}=await db.auth.signInWithPassword({
+   email:el('email').value.trim(),
+   password:el('password').value
+  });
+  if(error)throw error;
+  currentUser=data.user;
+  await showDashboard();
+ }catch(e){
+  msg.textContent='লগইন ব্যর্থ: '+e.message;
+ }finally{
+  btn.disabled=false;
  }
- currentUser=data.user;
- showDashboard();
 }
 
 async function showDashboard(){
- document.getElementById('loginBox').classList.add('hidden');
- document.getElementById('dashboard').classList.remove('hidden');
+ el('loginBox').classList.add('hidden');
+ el('dashboard').classList.remove('hidden');
  await loadProducts();
  await loadOrders();
 }
@@ -109,99 +110,73 @@ async function logout(){
 }
 
 function clearForm(){
- productId.value='';
- name.value='';
- description.value='';
- price.value='';
- image.value='';
+ el('productId').value='';
+ el('name').value='';
+ el('description').value='';
+ el('price').value='';
+ el('image').value='';
+ el('productMsg').textContent='';
 }
 
 async function saveProduct(){
-  const msg = document.getElementById('productMsg');
-
-  try {
-    const productName = document.getElementById('name').value.trim();
-    const descriptionValue = document.getElementById('description').value.trim();
-    const productPrice = Number(document.getElementById('price').value);
-    const imageUrl = document.getElementById('image').value.trim();
-    const id = document.getElementById('productId').value;
-
-    if (!productName || !productPrice || productPrice <= 0) {
-      alert('পণ্যের নাম ও সঠিক দাম লিখুন');
-      return;
-    }
-
-    const product = {
-      name: productName,
-      description: descriptionValue,
-      price: productPrice,
-      image_url: imageUrl
-    };
-
-    const result = id
-      ? await db.from('products').update(product).eq('id', id)
-      : await db.from('products').insert(product);
-
-    if (result.error) {
-      alert('সংরক্ষণ ব্যর্থ: ' + result.error.message);
-      return;
-    }
-
-    alert('পণ্য সফলভাবে সংরক্ষণ হয়েছে!');
-    clearForm();
-    await loadProducts();
-
-  } catch (error) {
-    alert('সমস্যা: ' + error.message);
+ try{
+  if(!currentUser){
+   alert('আগে লগইন করুন');
+   return;
   }
-}
 
- if(!product.name || !product.price){
-  alert('পণ্যের নাম ও দাম লিখুন');
-  return;
+  const id=el('productId').value;
+  const product={
+   name:el('name').value.trim(),
+   description:el('description').value.trim(),
+   price:Number(el('price').value),
+   image_url:el('image').value.trim()
+  };
+
+  if(!product.name||!product.price||product.price<=0){
+   alert('পণ্যের নাম ও সঠিক দাম লিখুন');
+   return;
+  }
+
+  let result=id
+   ?await db.from('products').update(product).eq('id',id)
+   :await db.from('products').insert(product);
+
+  if(result.error)throw result.error;
+
+  alert('পণ্য সফলভাবে সংরক্ষণ হয়েছে');
+  clearForm();
+  await loadProducts();
+
+ }catch(e){
+  alert('সংরক্ষণ ব্যর্থ: '+e.message);
  }
-
- let result;
-
- if(id){
-  result=await db.from('products').update(product).eq('id',id);
- }else{
-  result=await db.from('products').insert(product);
- }
-
- if(result.error){
-  alert('সংরক্ষণ ব্যর্থ: '+result.error.message);
-  return;
- }
-
- alert('পণ্য সংরক্ষণ হয়েছে');
- clearForm();
- loadProducts();
 }
 
 async function loadProducts(){
+ const box=el('products');
  const {data,error}=await db.from('products').select('*').order('id',{ascending:false});
 
  if(error){
-  products.innerText='পণ্য লোড হয়নি: '+error.message;
+  box.textContent='পণ্য লোড হয়নি: '+error.message;
   return;
  }
 
- count.innerText=data.length;
- products.innerHTML='';
+ el('count').textContent=data.length;
+ box.innerHTML='';
 
  data.forEach(p=>{
   const div=document.createElement('div');
   div.className='item';
 
   const title=document.createElement('b');
-  title.textContent=p.name || '';
+  title.textContent=p.name||'';
   div.appendChild(title);
 
   if(p.image_url){
    const img=document.createElement('img');
    img.src=p.image_url;
-   img.alt=p.name || 'পণ্য';
+   img.alt=p.name||'পণ্য';
    div.appendChild(document.createElement('br'));
    div.appendChild(img);
   }
@@ -214,11 +189,11 @@ async function loadProducts(){
   edit.className='edit';
   edit.textContent='সম্পাদনা';
   edit.onclick=()=>{
-   productId.value=p.id;
-   name.value=p.name || '';
-   description.value=p.description || '';
-   price.value=p.price || '';
-   image.value=p.image_url || '';
+   el('productId').value=p.id;
+   el('name').value=p.name||'';
+   el('description').value=p.description||'';
+   el('price').value=p.price||'';
+   el('image').value=p.image_url||'';
    window.scrollTo(0,0);
   };
   div.appendChild(edit);
@@ -229,57 +204,55 @@ async function loadProducts(){
   del.onclick=()=>deleteProduct(p.id);
   div.appendChild(del);
 
-  products.appendChild(div);
+  box.appendChild(div);
  });
 }
 
 async function deleteProduct(id){
- if(!confirm('এই পণ্যটি মুছে ফেলবেন?'))return;
-
+ if(!confirm('এই পণ্য মুছে ফেলবেন?'))return;
  const {error}=await db.from('products').delete().eq('id',id);
-
  if(error){
   alert('ডিলিট ব্যর্থ: '+error.message);
   return;
  }
-
  alert('পণ্য মুছে ফেলা হয়েছে');
- loadProducts();
+ await loadProducts();
 }
 
 async function loadOrders(){
- const box=document.getElementById('orders');
+ const box=el('orders');
  const {data,error}=await db.from('orders').select('*').order('created_at',{ascending:false});
 
  if(error){
-  box.innerText='অর্ডার লোড হয়নি: '+error.message;
+  box.textContent='অর্ডার লোড হয়নি: '+error.message;
   return;
  }
 
  box.innerHTML='';
-
  if(!data.length){
-  box.innerText='এখনো কোনো অর্ডার নেই';
+  box.textContent='এখনো কোনো অর্ডার নেই';
   return;
  }
 
  data.forEach(o=>{
   const div=document.createElement('div');
   div.className='item';
-
   const details=document.createElement('pre');
   details.style.whiteSpace='pre-wrap';
   details.textContent=JSON.stringify(o,null,2);
   div.appendChild(details);
-
   box.appendChild(div);
  });
 }
 
-db.auth.getSession().then(({data})=>{
+db.auth.getSession().then(async({data,error})=>{
+ if(error){
+  el('loginMsg').textContent=error.message;
+  return;
+ }
  if(data.session){
   currentUser=data.session.user;
-  showDashboard();
+  await showDashboard();
  }
 });
 </script>
