@@ -12,7 +12,8 @@
 header{background:#fff;position:sticky;top:0;z-index:10;box-shadow:0 2px 14px #143b1c0c}
 .top{max-width:1120px;margin:auto;padding:13px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px}
 .brand{display:flex;align-items:center;gap:10px}.logo{width:42px;height:42px;border-radius:14px;background:var(--green);color:white;display:grid;place-items:center;font-weight:900;font-size:21px}.brand b{font-size:22px;letter-spacing:1px;color:var(--green)}.brand small{display:block;color:#7b8b80;font-size:11px;margin-top:2px}
-.cartbtn{border:0;background:var(--mint);color:var(--green);border-radius:24px;padding:10px 15px;font-weight:700;cursor:pointer}.count{background:var(--green);color:white;border-radius:50%;padding:2px 7px;margin-left:4px}
+.head-actions{display:flex;align-items:center;gap:8px}.cartbtn,.menubtn{border:0;background:var(--mint);color:var(--green);border-radius:24px;padding:10px 15px;font-weight:700;cursor:pointer}.menubtn{font-size:21px;padding:7px 13px;line-height:1.2}.count{background:var(--green);color:white;border-radius:50%;padding:2px 7px;margin-left:4px}
+.menu-panel{display:none;position:absolute;right:max(18px,calc((100% - 1084px)/2));top:68px;background:#fff;min-width:190px;padding:8px;border:1px solid var(--line);border-radius:14px;box-shadow:0 8px 28px #143b1c20;z-index:30}.menu-panel.show{display:block}.menu-panel a{display:block;text-decoration:none;color:#183b27;padding:12px;border-radius:9px;font-size:14px}.menu-panel a:hover{background:var(--mint);color:var(--green)}
 main{max-width:1120px;margin:auto;padding:18px}
 .hero{background:linear-gradient(115deg,#145d31,#27864a);border-radius:23px;color:white;padding:28px 24px;position:relative;overflow:hidden;min-height:178px;display:flex;align-items:center}.hero:after{content:"";position:absolute;width:210px;height:210px;border:28px solid #ffffff18;border-radius:50%;right:-30px;top:-55px}.hero h1{font-size:clamp(25px,5vw,38px);margin:0 0 9px}.hero p{margin:0 0 17px;color:#e0f3e5}.hero .tag{display:inline-block;background:#ffffff20;padding:8px 13px;border-radius:20px;font-size:13px}
 .searchrow{display:flex;gap:10px;margin:20px 0 18px}.searchrow input{width:100%;border:1px solid var(--line);background:white;border-radius:13px;padding:14px 15px;font-size:15px;outline:none}.searchrow input:focus{border-color:#66a77a}
@@ -23,14 +24,22 @@ footer{text-align:center;color:#839188;font-size:12px;padding:35px 15px 90px}
 .bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);padding:10px 18px;display:flex;justify-content:center;z-index:9}.bottom button{max-width:500px;width:100%;border:0;background:#20a957;color:white;border-radius:13px;padding:13px;font-size:15px;font-weight:800;cursor:pointer}
 .overlay{position:fixed;inset:0;background:#071b0e80;z-index:20;display:none;align-items:flex-end;justify-content:center}.overlay.show{display:flex}.drawer{background:#fff;width:100%;max-width:600px;max-height:88vh;border-radius:22px 22px 0 0;padding:20px;overflow:auto}.drawerhead{display:flex;justify-content:space-between;align-items:center}.drawerhead h2{margin:0}.close{border:0;background:#edf5ef;border-radius:50%;width:35px;height:35px;font-size:20px}.cartline{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}.qty{display:flex;align-items:center;gap:9px}.qty button{border:0;background:var(--mint);color:var(--green);border-radius:8px;width:28px;height:28px;font-size:17px}.total{display:flex;justify-content:space-between;font-size:18px;font-weight:800;margin:17px 0}.formgrid{display:grid;gap:10px}.formgrid input,.formgrid textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:12px;font:inherit}.formgrid textarea{min-height:70px;resize:vertical}.send{width:100%;border:0;background:#20a957;color:white;border-radius:12px;padding:14px;font-weight:800;font-size:15px;margin-top:12px}
 @media(max-width:800px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.photo{height:155px}}
-@media(max-width:560px){main{padding:13px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.photo{height:145px}.pbody{padding:10px}.pbody h3{font-size:14px}.desc{font-size:11px}.price{font-size:16px}.hero{min-height:160px;padding:22px 18px}.brand b{font-size:20px}}
+@media(max-width:560px){main{padding:13px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.photo{height:145px}.pbody{padding:10px}.pbody h3{font-size:14px}.desc{font-size:11px}.price{font-size:16px}.hero{min-height:160px;padding:22px 18px}.brand b{font-size:20px}.menu-panel{right:12px;top:65px}}
 </style>
 </head>
 <body>
 <header><div class="top">
  <div class="brand"><div class="logo">G</div><div><b>GURIKA</b><small>খাঁটি স্বাদের ঠিকানা</small></div></div>
- <button class="cartbtn" onclick="openCart()">🛒 কার্ট <span class="count" id="cartCount">0</span></button>
-</div></header>
+ <div class="head-actions">
+  <button class="cartbtn" onclick="openCart()">🛒 কার্ট <span class="count" id="cartCount">0</span></button>
+  <button class="menubtn" type="button" aria-label="মেনু" onclick="toggleMenu()">☰</button>
+ </div>
+</div>
+<nav class="menu-panel" id="menuPanel">
+ <a href="index.html">🏠 হোম / পণ্য</a>
+ <a href="admin.html">⚙️ এডমিন প্যানেল</a>
+</nav>
+</header>
 <main>
  <section class="hero"><div><h1>গ্রামের খাঁটি স্বাদ<br>এখন আপনার ঘরে</h1><p>বিশ্বস্ত পণ্য, সহজ অর্ডার, ঘরে পৌঁছে দেওয়ার ব্যবস্থা</p><span class="tag">🌿 সততা ও বিশুদ্ধতার প্রতিশ্রুতি</span></div></section>
  <div class="searchrow"><input id="search" placeholder="🔎 পণ্য খুঁজুন..." oninput="renderProducts()"></div>
@@ -56,6 +65,11 @@ const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 const WA_NUMBER = "8801964786502";
 let products=[], cart={};
 const money=n=>"৳"+Number(n||0).toLocaleString("bn-BD");
+function toggleMenu(){document.getElementById("menuPanel").classList.toggle("show")}
+document.addEventListener("click",function(e){
+ const panel=document.getElementById("menuPanel");
+ if(!panel.contains(e.target)&&!e.target.closest(".menubtn"))panel.classList.remove("show");
+});
 async function loadProducts(){
  const el=document.getElementById("products");
  try{
